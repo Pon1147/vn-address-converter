@@ -135,7 +135,13 @@ export function parseLegacy(rawAddress: string, keepStreet = true, level: 1 | 2 
         const pickFromDivided = (dividedKey: string) => {
             restoreHidden();
             const dw = dictDivided[dividedKey].districts;
-            const wKw = lastMatch(allKeywords(dw, (v) => v.wardKeywords), addressKey);
+            // Wards with accent-clashing names (Nghi Văn / Nghi Vạn) are listed only with accents, so look in the
+            // accented text too and keep the match that ends furthest right (wards come after the street).
+            const kws = allKeywords(dw, (v) => v.wardKeywords);
+            const plain = lastMatch(kws, addressKey);
+            const accent = lastMatch(kws, addressKeyAccented);
+            const endOf = (kw: string | null, text: string) => (kw ? text.lastIndexOf(kw) + kw.length : -1);
+            const wKw = endOf(accent, addressKeyAccented) > endOf(plain, addressKey) ? accent : plain;
             wardKeyword = wKw;
             let dk = keyForKeyword(dw, wKw, (v) => v.wardKeywords);
             if (!dk) dk = Object.keys(dw).find((k) => dw[k].districtDefault === true) ?? null;
@@ -175,13 +181,22 @@ export function parseLegacy(rawAddress: string, keepStreet = true, level: 1 | 2 
                 [L.DICT_PROVINCE_DISTRICT_WARD_ACCENTED[provinceKey]?.[districtKey], true],
                 [L.DICT_PROVINCE_DISTRICT_WARD_SHORT_ACCENTED[provinceKey]?.[districtKey], true],
             ] as const;
+            // A ward is written after the street, so the match that ends furthest right wins. Picking the first
+            // dictionary that matches is wrong when a street shares a name with a ward of the same district
+            // ("Lê Lợi" vs "Xã Nghi Văn"): wards with accent-clashing names live only in the accented dictionary.
+            // On a tie the earlier dictionary wins, as before.
             let found: Record<string, WardInfo> | null = null;
+            let bestEnd = -1;
             for (const [dict, accented] of sets) {
-                if (wardKey || !dict) continue;
-                const [kw, k] = findWard(accented ? addressKeyAccented : addressKey, dict);
-                wardKeyword = kw;
-                if (k) {
+                if (!dict) continue;
+                const text = accented ? addressKeyAccented : addressKey;
+                const [kw, k] = findWard(text, dict);
+                if (!k || !kw) continue;
+                const end = text.lastIndexOf(kw) + kw.length;
+                if (end > bestEnd) {
+                    bestEnd = end;
                     wardKey = k;
+                    wardKeyword = kw;
                     found = dict;
                 }
             }

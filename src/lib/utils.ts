@@ -82,7 +82,8 @@ export function firstMatch(keywords: string[], text: string): string | null {
 export function extractStreet(address: string, addressKey: string, highestLevelKeyword: string | null): string | null {
     let streetKeyPart: string;
     if (highestLevelKeyword) {
-        const parts = addressKey.split(highestLevelKeyword)[0].split(',');
+        // addressKey has no accents, but the keyword can come from the accented dictionaries.
+        const parts = addressKey.split(stripAccents(highestLevelKeyword))[0].split(',');
         streetKeyPart = (parts.length > 1 ? parts.slice(0, -1) : parts).join(',');
     } else {
         streetKeyPart = addressKey.split(',')[0].trim();
@@ -109,6 +110,8 @@ export function extractStreet(address: string, addressKey: string, highestLevelK
     }
 
     if (!matchResult) return null;
-    const cleaned = pyTitle(matchResult.replace(/[\s,.]+$/u, '').trim());
+    // "P. Bách Khoa" or "12 Lê Lợi P. Bách Khoa": drop a unit abbreviation left dangling at the end of the street.
+    const trimmed = matchResult.replace(/[\s,.]+$/u, '').replace(/(^|[\s,.])(p|q|x|h|tp|tx|tt)$/iu, '').replace(/[\s,.]+$/u, '').trim();
+    const cleaned = pyTitle(trimmed);
     return cleaned || null;
 }

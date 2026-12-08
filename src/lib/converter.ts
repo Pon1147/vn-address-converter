@@ -64,8 +64,10 @@ export function convertAddress(input: string): ConversionResult {
     }
 
     // Re-parse in the new format, as the original does, so names and codes come from the 34-province dataset.
-    const newAddress = [oldUnit.street, newWardKey, newProvinceKey].filter(Boolean).join(',');
-    const newUnit = newAddress ? parseFrom2025(newAddress, true, newWardKey ? 2 : 1) : parseFrom2025('', true, 1);
+    // The street is left out of this parse: a street such as "Trần Phú" can look like a new ward name and win.
+    const newAddress = [newWardKey, newProvinceKey].filter(Boolean).join(',');
+    const newUnit = parseFrom2025(newAddress, false, newWardKey ? 2 : 1);
+    if (newUnit.ward && oldUnit.street) newUnit.street = oldUnit.street;
 
     const status: ConversionResult['status'] = newUnit.ward ? 'converted' : newUnit.province ? 'province_only' : 'not_found';
 
