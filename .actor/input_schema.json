@@ -1,0 +1,26 @@
+{
+  "title": "Vietnam Address Converter input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "addresses": {
+      "title": "Old addresses",
+      "type": "array",
+      "description": "One address per item, in the old 63-province format: (street), ward, district, province. Accents and abbreviations (p., q., tp, hcm) are optional.",
+      "editor": "stringList",
+      "prefill": [
+        "Số 1 Đại Cồ Việt, Phường Bách Khoa, Quận Hai Bà Trưng, Hà Nội",
+        "123 Nguyễn Văn Linh, Phường Tân Phong, Quận 7, TP.HCM",
+        "p.14, q.gò vấp, tp hcm"
+      ]
+    },
+    "maxAddresses": {
+      "title": "Max addresses",
+      "type": "integer",
+      "description": "Process at most this many addresses. Leave empty to process all.",
+      "minimum": 1,
+      "editor": "number"
+    }
+  },
+  "required": ["addresses"]
+}

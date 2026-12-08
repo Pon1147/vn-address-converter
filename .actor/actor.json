@@ -1,0 +1,36 @@
+{
+  "actorSpecification": 1,
+  "name": "vn-address-converter",
+  "title": "Vietnam Address Converter (63 → 34 provinces, 2025 reform)",
+  "description": "Convert old Vietnamese addresses (63 provinces, ward/district/province) to the new 2-level format after the 2025 administrative reform (34 provinces). Offline, no geocoding, handles missing accents and abbreviations.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "input": "./input_schema.json",
+  "dockerfile": "./Dockerfile",
+  "storages": {
+    "dataset": {
+      "actorSpecification": 1,
+      "views": {
+        "overview": {
+          "title": "Converted addresses",
+          "transformation": {
+            "fields": ["input", "status", "ambiguous", "newAddress", "newWard", "newProvince", "oldAddress", "newWardCandidates"]
+          },
+          "display": {
+            "component": "table",
+            "properties": {
+              "input": { "label": "Input" },
+              "status": { "label": "Status" },
+              "ambiguous": { "label": "Ambiguous", "format": "boolean" },
+              "newAddress": { "label": "New address" },
+              "newWard": { "label": "New ward" },
+              "newProvince": { "label": "New province" },
+              "oldAddress": { "label": "Old address (parsed)" },
+              "newWardCandidates": { "label": "Candidates (split wards)" }
+            }
+          }
+        }
+      }
+    }
+  }
+}
