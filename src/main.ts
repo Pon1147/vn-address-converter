@@ -46,7 +46,8 @@ let stoppedByBudget = false;
 
 for (const address of batch) {
     const result = convertAddress(address);
-    const billable = result.status !== 'not_found';
+    // Only fully converted addresses are charged: province_only and not_found are free.
+    const billable = result.status === 'converted';
     const row = toRow(result);
     if (result.status === 'converted') converted++;
     if (!billable) {

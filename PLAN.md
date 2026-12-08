@@ -24,7 +24,7 @@ Kỳ vọng thực tế: Apify trả tiền một lần mỗi tháng, vào ngày
 ## Đã xong
 
 - [x] Port bộ đọc địa chỉ cũ/mới và bộ chuyển đổi sang TypeScript.
-- [x] Đóng gói thành Actor, tính phí theo sự kiện `address-converted` (chỉ tính địa chỉ nhận diện được).
+- [x] Đóng gói thành Actor, tính phí theo sự kiện `address-converted` (chỉ tính địa chỉ `converted`; `province_only` và `not_found` miễn phí).
 - [x] Test: 4 địa chỉ đối chiếu tay, ca phường/xã bị chia, ca biên, 10.687/10.687 địa chỉ mẫu chuyển được.
 - [x] README song ngữ.
 

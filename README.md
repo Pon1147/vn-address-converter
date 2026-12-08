@@ -50,13 +50,14 @@ Dán danh sách địa chỉ cũ, nhận lại phường/xã mới, tỉnh/thàn
 
 ## Giá
 
-Tính phí theo sự kiện: mỗi địa chỉ nhận diện được (`converted` hoặc `province_only`) tính một lần. Địa chỉ không nhận ra được thì miễn phí.
+Tính phí theo sự kiện: chỉ địa chỉ đổi được đủ phường/xã (`status = converted`) mới tính một lần. Địa chỉ `province_only` (thiếu phường/xã, hoặc đã ở dạng mới) và `not_found` đều miễn phí.
 
 ## Độ chính xác và giới hạn
 
-- Với 10.687 địa chỉ mẫu (phường/xã, quận/huyện, tỉnh) đi kèm bộ dữ liệu gốc, tất cả đều đổi được.
+- Test quét toàn bộ 10.040 phường/xã/đặc khu cũ (mỗi đơn vị 4 dạng viết) và đối chiếu với bộ dữ liệu gốc: 0 chuyển sai, 0 rơi mất.
+- Địa chỉ **không dấu** có thể trùng tên giữa hai phường/xã cùng huyện (ví dụ Nga Thanh / Nga Thành, 44 đơn vị). Khi đó kết quả có thể là phường/xã cùng tên hoặc chỉ ra tỉnh (`province_only`).
 - Phường/xã bị chia được chọn theo phường/xã mặc định của bộ dữ liệu, không dựa vào vị trí con đường. Hãy kiểm các dòng có `ambiguous: true`.
-- Chỉ nhận địa chỉ **dạng cũ**. Địa chỉ đã ở dạng mới có thể bị đọc sai.
+- Chỉ nhận địa chỉ **dạng cũ**. Địa chỉ đã ở dạng mới chỉ nhận ra tỉnh (`province_only`), không đổi phường/xã và không tính phí.
 
 ---
 
@@ -68,7 +69,7 @@ Convert old Vietnamese addresses (63 provinces, with districts) to the new forma
 - Keeps the street part.
 - Flags split wards (`ambiguous: true`) and lists every candidate new ward.
 - Runs offline: no geocoding, no scraping, no API keys.
-- Pay per event: one charge per recognised address; unrecognised addresses are free.
+- Pay per event: one charge per fully converted address (`status = converted`). `province_only` (ward missing, or already in the new format) and `not_found` are free.
 
 Input and output fields are listed in the tables above (`addresses`, `maxAddresses`; `status`, `newAddress`, `newWard`, `newProvince`, codes, `ambiguous`, `newWardCandidates`).
 
