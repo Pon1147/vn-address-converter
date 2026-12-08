@@ -1,12 +1,12 @@
 {
-  "title": "Vietnam Address Converter input",
+  "title": "Chuyển đổi địa chỉ · Address converter input",
   "type": "object",
   "schemaVersion": 1,
   "properties": {
     "addresses": {
-      "title": "Old addresses",
+      "title": "Địa chỉ cũ · Old addresses",
       "type": "array",
-      "description": "One address per item, in the old 63-province format: (street), ward, district, province. Accents and abbreviations (p., q., tp, hcm) are optional.",
+      "description": "Mỗi dòng một địa chỉ dạng cũ: (số nhà, đường), phường/xã, quận/huyện, tỉnh/thành. Không cần dấu, hiểu viết tắt (p., q., tp, hcm). · One old-format address per line; accents optional.",
       "editor": "stringList",
       "prefill": [
         "Số 1 Đại Cồ Việt, Phường Bách Khoa, Quận Hai Bà Trưng, Hà Nội",
@@ -15,12 +15,14 @@
       ]
     },
     "maxAddresses": {
-      "title": "Max addresses",
+      "title": "Số địa chỉ tối đa · Max addresses",
       "type": "integer",
-      "description": "Process at most this many addresses. Leave empty to process all.",
+      "description": "Chỉ xử lý tối đa từng này địa chỉ. Để trống để xử lý hết. · Leave empty to process all.",
       "minimum": 1,
       "editor": "number"
     }
   },
-  "required": ["addresses"]
+  "required": [
+    "addresses"
+  ]
 }

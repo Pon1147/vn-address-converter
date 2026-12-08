@@ -1,8 +1,8 @@
 {
   "actorSpecification": 1,
   "name": "vn-address-converter",
-  "title": "Vietnam Address Converter (63 → 34 provinces, 2025 reform)",
-  "description": "Convert old Vietnamese addresses (63 provinces, ward/district/province) to the new 2-level format after the 2025 administrative reform (34 provinces). Offline, no geocoding, handles missing accents and abbreviations.",
+  "title": "Chuyển đổi địa chỉ sau sáp nhập 2025 · Vietnam Address Converter",
+  "description": "Đổi địa chỉ cũ (63 tỉnh) sang địa chỉ mới sau sáp nhập 2025 (34 tỉnh, 2 cấp). Hiểu không dấu, viết tắt, giữ số nhà. Convert old Vietnamese addresses to the new 34-province format. Offline, no geocoding.",
   "version": "0.1",
   "buildTag": "latest",
   "input": "./input_schema.json",
@@ -14,19 +14,45 @@
         "overview": {
           "title": "Converted addresses",
           "transformation": {
-            "fields": ["input", "status", "ambiguous", "newAddress", "newWard", "newProvince", "oldAddress", "newWardCandidates"]
+            "fields": [
+              "input",
+              "status",
+              "ambiguous",
+              "newAddress",
+              "newWard",
+              "newProvince",
+              "oldAddress",
+              "newWardCandidates"
+            ]
           },
           "display": {
             "component": "table",
             "properties": {
-              "input": { "label": "Input" },
-              "status": { "label": "Status" },
-              "ambiguous": { "label": "Ambiguous", "format": "boolean" },
-              "newAddress": { "label": "New address" },
-              "newWard": { "label": "New ward" },
-              "newProvince": { "label": "New province" },
-              "oldAddress": { "label": "Old address (parsed)" },
-              "newWardCandidates": { "label": "Candidates (split wards)" }
+              "input": {
+                "label": "Input"
+              },
+              "status": {
+                "label": "Status"
+              },
+              "ambiguous": {
+                "label": "Ambiguous",
+                "format": "boolean"
+              },
+              "newAddress": {
+                "label": "New address"
+              },
+              "newWard": {
+                "label": "New ward"
+              },
+              "newProvince": {
+                "label": "New province"
+              },
+              "oldAddress": {
+                "label": "Old address (parsed)"
+              },
+              "newWardCandidates": {
+                "label": "Candidates (split wards)"
+              }
             }
           }
         }
