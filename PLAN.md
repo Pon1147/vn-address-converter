@@ -32,7 +32,7 @@ Kỳ vọng thực tế: Apify trả tiền một lần mỗi tháng, vào ngày
 
 ### Tuần này: đăng lên Store
 - [ ] Chạy `npm test` trên máy, rồi `npx apify-cli push`.
-- [ ] Trong Apify Console: Publication → Pay per event → tạo sự kiện `address-converted`. Giá gợi ý $0,50 / 1.000 địa chỉ (ước đoán, chưa có dữ liệu).
+- [ ] Trong Apify Console: Publication → Pay per event → tạo sự kiện `address-converted`. Giá gợi ý 2 USD / 1.000 địa chỉ, ở đáy khoảng giá 2–20 USD/1k của các Actor chuẩn hóa địa chỉ (xem COMPETITORS.md).
 - [ ] Thêm 2–3 ảnh chụp kết quả và đặt danh mục (Developer tools / Business).
 - [ ] Chuyển repo sang private nếu không muốn công khai code.
 
